@@ -37,6 +37,23 @@ services:
     tty: true
     privileged: true
 
+  oracle-linux-9:
+    image: install-oracledatabase-oracle-linux-9
+    container_name: oracle-test-ol9
+    hostname: oracle-ol9
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace:ro,Z
+      - ${ORACLE_MEDIA_PATH:-/mnt}:/mnt:ro
+    tmpfs:
+      - /tmp:size=5G,mode=1777,exec
+      - /run:size=1G,mode=0755
+    networks:
+      - oracle-test-net
+    stdin_open: true
+    tty: true
+    privileged: true
+
 networks:
   oracle-test-net:
     driver: bridge

@@ -39,13 +39,16 @@ endif
 setup-swap: ## Setup swap space for Oracle installation (default: 2048MB)
 	@sudo ./setup-swap.sh 2048
 
-build: build-ol7 build-ol8 ## Build Docker images
+build: build-ol7 build-ol8 build-ol9 ## Build Docker images
 
 build-ol7: ## Build Oracle Linux 7 image
 	@$(DOCKER) build -f Dockerfile.ol7 -t install-oracledatabase-oracle-linux-7 .
 
 build-ol8: ## Build Oracle Linux 8 image
 	@$(DOCKER) build -f Dockerfile.ol8 -t install-oracledatabase-oracle-linux-8 .
+
+build-ol9: ## Build Oracle Linux 9 image
+	@$(DOCKER) build -f Dockerfile.ol9 -t install-oracledatabase-oracle-linux-9 .
 
 clean: ## Clean up all containers, volumes, and networks
 	@$(DOCKER_COMPOSE) down -v --remove-orphans
@@ -54,6 +57,7 @@ hadolint: ## Lint Dockerfiles
 	@echo -e "\033[36m$@\033[0m"
 	@hadolint Dockerfile.ol7
 	@hadolint Dockerfile.ol8
+	@hadolint Dockerfile.ol9
 
 lint: hadolint shellcheck shfmt ## Run all linting (hadolint, shellcheck, shfmt)
 
@@ -97,6 +101,14 @@ install-21-ol8: ## Install Oracle Database 21c on Oracle Linux 8
 	@$(DOCKER_COMPOSE) up -d oracle-linux-8
 	@$(DOCKER_COMPOSE) exec oracle-linux-8 bash -c "cd /workspace/install-OracleDatabase21 && ./provision.sh"
 
+install-26-ol8: ## Install Oracle AI Database 26ai on Oracle Linux 8
+	@$(DOCKER_COMPOSE) up -d oracle-linux-8
+	@$(DOCKER_COMPOSE) exec oracle-linux-8 bash -c "cd /workspace/install-OracleAIDatabase26 && ./provision.sh"
+
+install-26-ol9: ## Install Oracle AI Database 26ai on Oracle Linux 9
+	@$(DOCKER_COMPOSE) up -d oracle-linux-9
+	@$(DOCKER_COMPOSE) exec oracle-linux-9 bash -c "cd /workspace/install-OracleAIDatabase26 && ./provision.sh"
+
 test-11.2-ol7: ## Test Oracle Database 11g R2 on Oracle Linux 7
 	@$(DOCKER_COMPOSE) up -d oracle-linux-7
 	@$(DOCKER_COMPOSE) exec oracle-linux-7 sudo su - oracle -c "cd /workspace/install-OracleDatabase11.2 && /workspace/test-database.sh"
@@ -129,6 +141,14 @@ test-21-ol8: ## Test Oracle Database 21c on Oracle Linux 8
 	@$(DOCKER_COMPOSE) up -d oracle-linux-8
 	@$(DOCKER_COMPOSE) exec oracle-linux-8 sudo su - oracle -c "cd /workspace/install-OracleDatabase21 && /workspace/test-database.sh"
 
+test-26-ol8: ## Test Oracle AI Database 26ai on Oracle Linux 8
+	@$(DOCKER_COMPOSE) up -d oracle-linux-8
+	@$(DOCKER_COMPOSE) exec oracle-linux-8 sudo su - oracle -c "cd /workspace/install-OracleAIDatabase26 && /workspace/test-database.sh"
+
+test-26-ol9: ## Test Oracle AI Database 26ai on Oracle Linux 9
+	@$(DOCKER_COMPOSE) up -d oracle-linux-9
+	@$(DOCKER_COMPOSE) exec oracle-linux-9 sudo su - oracle -c "cd /workspace/install-OracleAIDatabase26 && /workspace/test-database.sh"
+
 shell-ol7: ## Enter Oracle Linux 7 container shell
 	@$(DOCKER_COMPOSE) up -d oracle-linux-7
 	@$(DOCKER_COMPOSE) exec oracle-linux-7 /bin/bash
@@ -136,3 +156,7 @@ shell-ol7: ## Enter Oracle Linux 7 container shell
 shell-ol8: ## Enter Oracle Linux 8 container shell
 	@$(DOCKER_COMPOSE) up -d oracle-linux-8
 	@$(DOCKER_COMPOSE) exec oracle-linux-8 /bin/bash
+
+shell-ol9: ## Enter Oracle Linux 9 container shell
+	@$(DOCKER_COMPOSE) up -d oracle-linux-9
+	@$(DOCKER_COMPOSE) exec oracle-linux-9 /bin/bash

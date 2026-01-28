@@ -13,6 +13,7 @@ Supported Oracle Database Versions
 * [Oracle Database 19c (19.3)](install-OracleDatabase19)
 * [Oracle Database 19c for Linux ARM (19.19)](install-Oracle-Database-19c-for-LINUX-ARM)
 * [Oracle Database 21c (21.3)](install-OracleDatabase21)
+* [Oracle AI Database 26ai (23.26.1)](install-OracleAIDatabase26)
 
 Author
 ------
